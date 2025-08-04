@@ -2,6 +2,7 @@ import React from 'react';
 import axios from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
+import api from '../asset/react_API'
 
 const DeletePost = () => {
   const { id } = useParams();
@@ -10,7 +11,7 @@ const DeletePost = () => {
 
   const handleDeletePost =async()=>{
    try {
-    await axios.delete(`http://localhost:5000/users/post/${id}`)
+    await axios.delete(`${api}/users/post/${id}`)
     enqueueSnackbar('post deleted succesfully!',{variant:'success'})
     navigate('/show')
    } catch (error) {

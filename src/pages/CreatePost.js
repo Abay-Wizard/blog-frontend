@@ -1,6 +1,7 @@
 import React,{useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import { useSnackbar } from 'notistack'
+import api from '../asset/react_API'
 import axios from 'axios'
 
 
@@ -15,7 +16,7 @@ const CreatePost = () => {
   const navigate= useNavigate()
   const handleCreatePost= async()=>{
     try {
-         await axios.post('http://localhost:5000/users/post',data).then(res=>{
+         await axios.post(`${api}/users/post`,data).then(res=>{
           if(res.data.message ==='Post submitted successfully!'){
                enqueueSnackbar(`${res.data.message}`,{variant: 'success'})
                navigate('/show')

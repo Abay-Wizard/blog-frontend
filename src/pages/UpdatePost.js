@@ -2,6 +2,7 @@ import {useState,useEffect} from 'react'
 import { useParams,useNavigate } from 'react-router-dom'
 import { useSnackbar } from 'notistack'
 import axios from 'axios'
+import api from '../asset/react_API'
 
 const UpdatePost = () => {
   const [title,setTitle]= useState('')
@@ -24,7 +25,7 @@ const handleEditPost= async()=>{
     post
   }
   try {
-    await axios.put(`http://localhost:5000/users/post/${id}`,data)
+    await axios.put(`${api}/users/post/${id}`,data)
     navigate('/show')
     enqueueSnackbar('post updated succesfully!',{variant:'success'})
 

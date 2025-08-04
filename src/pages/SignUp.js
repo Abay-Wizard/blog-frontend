@@ -3,6 +3,7 @@ import axios from 'axios'
 import { Link,useNavigate } from 'react-router-dom'
 import { useSnackbar} from 'notistack'
 import BackButton from '../components/BackButton'
+import api from '../asset/react_API'
 
 
 const SignUp = () => {
@@ -18,7 +19,7 @@ const SignUp = () => {
     const {enqueueSnackbar} =useSnackbar()
     const handleRegister= async()=>{
       try {
-        await axios.post('http://localhost:5000/users/register',data).then(res =>{
+        await axios.post(`${api}/users/register`,data).then(res =>{
             console.log(res.data.data.name)
             console.log(res.data.data.email)
             navigate('/login')

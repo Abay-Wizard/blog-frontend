@@ -3,6 +3,7 @@ import {useSnackbar} from 'notistack'
 import {Link, useNavigate} from 'react-router-dom'
 import axios from 'axios'
 import BackButton from '../components/BackButton'
+import api from '../asset/react_API'
 
 const Login = () => {
     const [email,setEmail] =useState('')
@@ -15,7 +16,7 @@ const Login = () => {
     const navigate= useNavigate()
     const handleLogin= async()=>{
         try {
-            await axios.post('http://localhost:5000/users/login',data).then(res=>{
+            await axios.post(`${api}/users/login`,data).then(res=>{
                 if(res.data.message ==='User logged in successfully!'){
                     localStorage.setItem('userName',res.data.data.name)
                     enqueueSnackbar(`${res.data.message}`,{variant:'success'})
